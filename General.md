@@ -1,0 +1,159 @@
+For using Tundra, first require it and make a instance.
+
+```js
+const Tundra = require('tundrajs');
+var view = new Tundra();
+```
+
+
+## Methods
+
+### Render
+
+This method will render the specified file to the response, it takes three parameters.
+
+The first is the request object, the second is the view directory and the third is the data object with the content that will be available in the view (this parameter is optional).
+
+Example:
+
+```js
+var data = {
+    msg: 'Hello World!'
+};
+
+view.render(res, 'home.html', data);
+```
+
+### Get render
+
+This method will return the specified view rendered by the engine, it takes two parameters.
+
+The first is the view directory and the second is the data object with the content that will be available in the view (this parameter is optional).
+
+```js
+var html;
+var data = {
+    msg: 'Hello World!'
+};
+
+html = view.getRender('home.html', data);
+```
+
+After that the `html` variable will contain the `home.html` rendered.
+
+### Exists
+
+Returns true if the specified view exists, false otherwise.
+
+```js
+view.exists('home.html');
+```
+
+In that example, if the `home.html` file doesn't exists it will return false.
+
+### Set extension
+
+This will set the default extension to be used.
+
+```js
+view.setExtension('html');
+```
+
+### Get extension
+
+This will return the default extension beign in use.
+
+```js
+view.getExtension();
+```
+
+### Set encoding
+
+This will set the encoding to be used.
+
+```js
+view.setEncoding('html');
+```
+
+### Get encoding
+
+This will return the encoding beign in use.
+
+```js
+view.getEncoding();
+```
+
+### Set
+
+This method is used to customize the template tags, explained below.
+
+
+## Defining options
+
+The tundra constructor takes an optional parameter which must be an object with the following keys.
+
+* **cache**: The cache folder to use. If no cache directory is specified the cache system will not be used.
+
+* **encoding**: The encoding used for the files, by default it's `UTF-8`.
+
+* **extension**: The default extension used for the views, if specified, no extension must be used when specifing a view, but you still will be able to specify it.
+
+### Example
+
+```js
+var view = new Tundra({
+    cache: 'cache',
+    encoding: 'ascii',
+    extension: 'html'
+})
+```
+That will:
+
+1. Set the cache directory to `cache` (and consequently activate it). 
+
+2. Set the encoding to `ascii`.
+
+3. Use `html` as default extension.
+
+With that in mind, insted of this:
+
+```js
+view.render(res, 'home.html', data);
+```
+
+You will be able to do:
+
+```js
+view.render(res, 'home', data);
+```
+
+And the cache generated will be stored in the `cache` folder, all of this using `ascii` as encoding for reading and writing to files.
+
+
+## Customizing tags
+
+You can customize most of the Tundra tags to your convenience. For that, just use the `set` method.
+
+That method takes three parameters, the key or tag name to modify, the first value of the tag (left side) and the second or last value of the tag (right side). The last parameter is unnecesary when modifying the `raw` tag.
+
+The available keys/tags to modify are the following:
+
+| key         | description                           | default value |
+|-------------|---------------------------------------|---------------|
+| code        | Put Js code                           | {% %}         |
+| print       | Print content                         | {{ }}         |
+| print_plain | Print content without escaping it     | {! !}         |
+| comment     | Comments                              | {# #}         |
+| raw         | Prefix used to escape the Tundra code | ~             |
+
+### Example
+
+```js
+view.set('code', '((', '))');
+```
+
+After that you will be able to put code in your views this way:
+
+```
+(( var foo = true ))
+```
