@@ -1,4 +1,4 @@
-Inheritance is a very useful tool for avoiding code repetition.
+Inheritance is a very useful tool for avoiding code repetition in views. Tundra supports it, but it doesn't support multiple inheritance.
 
 ## General
 
@@ -60,7 +60,7 @@ Example of a child view content (`sub.html`):
 {[ endblock ]}
 ```
 
-Given the two examples of the files showen above, the following call:
+Given the two examples of the files shown above, the following call:
 
 ```js
 view.render(res, 'sub.html');
