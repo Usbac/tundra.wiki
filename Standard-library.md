@@ -132,7 +132,7 @@ Returns the giving string with the html tags escaped.
 escape('<h2>Hello world</h2>');
 ```
 
-That will return `&lt;h2&gt;Hello world&lt;/h2&gt;`;
+That will return `&lt;h2&gt;Hello world&lt;/h2&gt;`.
 
 ### Url
 
