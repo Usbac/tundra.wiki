@@ -5,7 +5,6 @@ const Tundra = require('tundrajs');
 var view = new Tundra();
 ```
 
-
 ## Methods
 
 ### Render
@@ -51,6 +50,22 @@ view.exists('home.html');
 
 In that example, if the `home.html` file doesn't exists it will return false.
 
+### Set base
+
+This will set the base directory to be used.
+
+```js
+view.setBase('views');
+```
+
+### Get base
+
+This will return the base directory to be used.
+
+```js
+view.getBase();
+```
+
 ### Set extension
 
 This will set the default extension to be used.
@@ -61,7 +76,7 @@ view.setExtension('html');
 
 ### Get extension
 
-This will return the default extension beign in use.
+This will return the default extension being in use.
 
 ```js
 view.getExtension();
@@ -77,7 +92,7 @@ view.setEncoding('html');
 
 ### Get encoding
 
-This will return the encoding beign in use.
+This will return the encoding being in use.
 
 ```js
 view.getEncoding();
@@ -92,16 +107,19 @@ This method is used to customize the template tags, explained below.
 
 The tundra constructor takes an optional parameter which must be an object with the following keys.
 
+* **base**: The base directory where the view files are located.
+
 * **cache**: The cache folder to use. If no cache directory is specified the cache system will not be used.
 
 * **encoding**: The encoding used for the files, by default it's `UTF-8`.
 
-* **extension**: The default extension used for the views, if specified, no extension must be used when specifing a view, but you still will be able to specify it.
+* **extension**: The default extension used for the views, if specified, no extension must be used when specifying a view, but you still will be able to specify it.
 
 ### Example
 
 ```js
 var view = new Tundra({
+    base: 'views',
     cache: 'cache',
     encoding: 'ascii',
     extension: 'html'
@@ -109,16 +127,18 @@ var view = new Tundra({
 ```
 That will:
 
-1. Set the cache directory to `cache` (and consequently activate it). 
+1. Set the base directory to `views`.
 
-2. Set the encoding to `ascii`.
+2. Set the cache directory to `cache` (and consequently activate it). 
 
-3. Use `html` as default extension.
+3. Set the encoding to `ascii`.
 
-With that in mind, insted of this:
+4. Use `html` as default extension.
+
+With that in mind, instead of this:
 
 ```js
-view.render(res, 'home.html', data);
+view.render(res, 'views/home.html', data);
 ```
 
 You will be able to do:
@@ -134,7 +154,7 @@ And the cache generated will be stored in the `cache` folder, all of this using 
 
 You can customize most of the Tundra tags to your convenience. For that, just use the `set` method.
 
-That method takes three parameters, the key or tag name to modify, the first value of the tag (left side) and the second or last value of the tag (right side). The last parameter is unnecesary when modifying the `raw` tag.
+That method takes three parameters, the key or tag name to modify, the first value of the tag (left side) and the second or last value of the tag (right side). The last parameter is unnecessary when modifying the `raw` tag.
 
 The available keys/tags to modify are the following:
 
