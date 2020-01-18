@@ -107,25 +107,39 @@ This method is used to customize the template tags, explained below.
 
 The tundra constructor takes an optional parameter which must be an object with the following keys.
 
-* **base**: The base directory where the view files are located.
+* **base**: The base directory where the view files are located, by default it's the current working directory.
 
-* **cache**: The cache folder to use. If no cache directory is specified the cache system will not be used.
+* **cache**: The cache folder to use. If no cache directory is specified or if it's set to an empty string, the cache system will not be used.
 
 * **encoding**: The encoding used for the files, by default it's `UTF-8`.
 
-* **extension**: The default extension used for the views, if specified, no extension must be used when specifying a view, but you still will be able to specify it.
+* **extension**: The default extension used for the views, if specified, no extension must be used when specifying a view.
+
+Or you can use the `setOptions` method with those same keys.
 
 ### Example
 
+Using the constructor:
 ```js
 var view = new Tundra({
     base: 'views',
     cache: 'cache',
     encoding: 'ascii',
     extension: 'html'
-})
+});
 ```
-That will:
+
+Using the method:
+```js
+view.setOptions({
+    base: 'views',
+    cache: 'cache',
+    encoding: 'ascii',
+    extension: 'html'
+});
+```
+
+Those work exactly the same, they will:
 
 1. Set the base directory to `views`.
 
