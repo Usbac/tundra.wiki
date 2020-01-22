@@ -4,12 +4,12 @@ These functions can be called without referring to any object, just like they we
 
 ## Functions
 
-### Title
+### Title Case
 
-Returns the given string with the whitespaces removed from both sides of it and its first letter uppercase.
+Returns the given string with the first letter uppercase.
 
 ```js
-title(' hello world   ');
+titleCase('hello world');
 ```
 
 That will return `Hello world`.
@@ -19,7 +19,7 @@ That will return `Hello world`.
 Returns the given string with all its words starting with uppercase letters.
 
 ```js
-title('lorem ipsum dolor sit amet');
+capitalize('lorem ipsum dolor sit amet');
 ```
 
 That will return `Lorem Ipsum Dolor Sit Amet`.
