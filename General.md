@@ -113,6 +113,8 @@ The tundra constructor takes an optional parameter which must be an object with 
 
 * **encoding**: The encoding used for the files, by default it's `UTF-8`.
 
+* **scoping**: Use or not to the scope in the views. With scoping on `{{ this.msg }}`, with scoping off `{{ msg }}`.
+
 * **extension**: The default extension used for the views, if specified, no extension must be used when specifying a view.
 
 Or you can use the `setOptions` method with those same keys.
