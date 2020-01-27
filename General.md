@@ -87,7 +87,7 @@ view.getExtension();
 This will set the encoding to be used.
 
 ```js
-view.setEncoding('html');
+view.setEncoding('UTF-8');
 ```
 
 ### Get encoding
