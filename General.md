@@ -1,8 +1,28 @@
-For using Tundra, first require it and make a instance.
+For using Tundra, first require it and make an instance.
 
 ```js
 const Tundra = require('tundrajs');
 var view = new Tundra();
+```
+
+## Mapping the response
+
+The `mapResponse` method will map some of the Tundra's methods into the giving `ServerResponse` object. This can be done simply for avoiding code repetition.
+
+```js
+view.mapResponse(res);
+```
+
+The methods mapped to the giving Response are `render`, `getRender` and `exists`. The methods will stay exactly the same except for the `render` method which won't require its original first parameter.
+
+Example using the mapped methods in the Response:
+
+```js
+res.render('home.html', data);
+
+res.getRender('home.html');
+
+res.exists('home.html');
 ```
 
 ## Methods
@@ -16,7 +36,7 @@ The first is the request object, the second is the view directory and the third 
 Example:
 
 ```js
-var data = {
+let data = {
     msg: 'Hello World!'
 };
 
