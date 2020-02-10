@@ -129,7 +129,7 @@ The tundra constructor takes an optional parameter which must be an object with 
 
 * **base**: The base directory where the view files are located, by default it's the current working directory.
 
-* **cache**: The cache folder to use. If no cache directory is specified or if it's set to an empty string, the cache system will not be used.
+* **cache**: Use or not the cache system. By default the cache is disabled.
 
 * **encoding**: The encoding used for the files, by default it's `UTF-8`.
 
@@ -145,7 +145,7 @@ Using the constructor:
 ```js
 var view = new Tundra({
     base: 'views',
-    cache: 'cache',
+    cache: true,
     encoding: 'ascii',
     extension: 'html'
 });
@@ -155,7 +155,7 @@ Using the method:
 ```js
 view.setOptions({
     base: 'views',
-    cache: 'cache',
+    cache: true,
     encoding: 'ascii',
     extension: 'html'
 });
@@ -165,7 +165,7 @@ Those work exactly the same, they will:
 
 1. Set the base directory to `views`.
 
-2. Set the cache directory to `cache` (and consequently activate it). 
+2. Activate the use of the cache system. 
 
 3. Set the encoding to `ascii`.
 
