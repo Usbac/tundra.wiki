@@ -92,6 +92,25 @@ subtract("2.5", "0.5", 1);
 
 That will return `1`.
 
+### Average
+
+Returns the average number of the giving array of numbers.
+
+The first parameter is the array with the numbers, the second parameter is optional and is the number of decimals in the number to return. By default it's 2.
+
+```js
+let numbers = [4.5, 6, 3, 2.8, 9];
+average(numbers);
+```
+
+That will return `5.06`.
+
+```js
+average(numbers, 3);
+```
+
+That will return `5.060`.
+
 ### String remove
 
 Returns a string without the specified substring.
