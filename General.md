@@ -62,13 +62,13 @@ After that the `html` variable will contain the `home.html` rendered.
 
 ### Exists
 
-Returns true if the specified view exists, false otherwise.
+Returns `true` if the specified view exists, `false` otherwise.
 
 ```js
 view.exists('home.html');
 ```
 
-In that example, if the `home.html` file doesn't exists it will return false.
+In that example, if the `home.html` file doesn't exists it will return `false`.
 
 ### Set base
 
@@ -133,7 +133,7 @@ The tundra constructor takes an optional parameter which must be an object with 
 
 * **encoding**: The encoding used for the files, by default it's `UTF-8`.
 
-* **scoping**: Use or not to the scope in the views. With scoping on `{{ this.msg }}`, with scoping off `{{ msg }}`.
+* **scoping**: Use or not the scope in the views. With scoping on `{{ this.msg }}`, with scoping off `{{ msg }}`.
 
 * **extension**: The default extension used for the views, if specified, no extension must be used when specifying a view.
 
@@ -183,7 +183,7 @@ You will be able to do:
 view.render(res, 'home', data);
 ```
 
-And the cache generated will be stored in the `cache` folder, all of this using `ascii` as encoding for reading and writing to files.
+All of this using `ascii` as encoding for reading and writing to files.
 
 
 ## Customizing tags
