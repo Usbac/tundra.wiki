@@ -7,6 +7,8 @@ var view = new Tundra();
 
 ## Mapping the response
 
+`mapResponse(res)`
+
 The `mapResponse` method will map some of the Tundra's methods into the giving `ServerResponse` object. This can be done simply for avoiding code repetition.
 
 ```js
@@ -29,6 +31,8 @@ res.exists('home.html');
 
 ### Render
 
+`render(res, dir[, data])`
+
 This method will render the specified file to the response, it takes three parameters.
 
 The first is the request object, the second is the view directory and the third is the data object with the content that will be available in the view (this parameter is optional).
@@ -45,13 +49,15 @@ view.render(res, 'home.html', data);
 
 ### Get render
 
+`getRender(dir[, data])`
+
 This method will return the specified view rendered by the engine, it takes two parameters.
 
 The first is the view directory and the second is the data object with the content that will be available in the view (this parameter is optional).
 
 ```js
-var html;
-var data = {
+let html;
+let data = {
     msg: 'Hello World!'
 };
 
@@ -61,6 +67,8 @@ html = view.getRender('home.html', data);
 After that the `html` variable will contain the `home.html` rendered.
 
 ### Exists
+
+`exists()`
 
 Returns `true` if the specified view exists, `false` otherwise.
 
@@ -72,6 +80,8 @@ In that example, if the `home.html` file doesn't exists it will return `false`.
 
 ### Set base
 
+`setBase([dir])`
+
 This will set the base directory to be used.
 
 ```js
@@ -79,6 +89,8 @@ view.setBase('views');
 ```
 
 ### Get base
+
+`getBase()`
 
 This will return the base directory to be used.
 
@@ -88,6 +100,8 @@ view.getBase();
 
 ### Set extension
 
+`setExtension([new_extension])`
+
 This will set the default extension to be used.
 
 ```js
@@ -95,6 +109,8 @@ view.setExtension('html');
 ```
 
 ### Get extension
+
+`getExtension()`
 
 This will return the default extension being in use.
 
@@ -104,6 +120,8 @@ view.getExtension();
 
 ### Set encoding
 
+`setEncoding([new_encoding])`
+
 This will set the encoding to be used.
 
 ```js
@@ -111,6 +129,8 @@ view.setEncoding('UTF-8');
 ```
 
 ### Get encoding
+
+`getEncoding()`
 
 This will return the encoding being in use.
 
@@ -122,8 +142,9 @@ view.getEncoding();
 
 This method is used to customize the template tags, explained below.
 
-
 ## Defining options
+
+`setOptions([options])`
 
 The tundra constructor takes an optional parameter which must be an object with the following keys.
 
@@ -143,7 +164,7 @@ Or you can use the `setOptions` method with those same keys.
 
 Using the constructor:
 ```js
-var view = new Tundra({
+let view = new Tundra({
     base: 'views',
     cache: true,
     encoding: 'ascii',
@@ -165,7 +186,7 @@ Those work exactly the same, they will:
 
 1. Set the base directory to `views`.
 
-2. Activate the use of the cache system. 
+2. Activate the use of the cache system.
 
 3. Set the encoding to `ascii`.
 
@@ -188,7 +209,9 @@ All of this using `ascii` as encoding for reading and writing to files.
 
 ## Customizing tags
 
-You can customize most of the Tundra tags to your convenience. For that, just use the `set` method.
+`set(key, first_val[, last_val])`
+
+With the `set` method you can customize most of the Tundra tags to your convenience.
 
 That method takes three parameters, the key or tag name to modify, the first value of the tag (left side) and the second or last value of the tag (right side). The last parameter is unnecessary when modifying the `raw` tag.
 
@@ -200,7 +223,7 @@ The available keys/tags to modify are the following:
 | print       | Print content                         | {{ }}         |
 | print_plain | Print content without escaping it     | {! !}         |
 | comment     | Comments                              | {# #}         |
-| raw         | Prefix used to escape the Tundra code | ~             |
+| raw         | Prefix used to escape the Tundra tags | ~             |
 
 ### Example
 
