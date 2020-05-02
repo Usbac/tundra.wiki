@@ -1,4 +1,6 @@
-Inheritance is a very useful tool for avoiding code repetition in views. Tundra supports it, but it doesn't support multiple inheritance.
+Inheritance is a very useful tool for avoiding code repetition in views.
+
+Tundra supports it, but it doesn't support multiple inheritance.
 
 ## General
 
@@ -10,7 +12,7 @@ A child view must extends from a parent, you can specify that with the following
 @extends(parent_view.html)
 ```
 
-It's recommended to have the `extends` tag at the top of the child file.
+_It's recommended to have this tag at the top of the child file._
 
 ### Getting a block content in the child view
 
@@ -69,7 +71,7 @@ view.render(res, 'sub.html');
 Should render the following:
 
 ```html
-<!DOCTYPE html>                                                                    
+<!DOCTYPE html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -77,6 +79,6 @@ Should render the following:
 </head>
 <body>
     <div>Hello world</div>
-</body>                                                                        
+</body>
 </html>
 ```
