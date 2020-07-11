@@ -1,5 +1,3 @@
-Welcome to the tundra wiki!
-
 Tundra is a small, fast and customizable template engine for Javascript.
 
 For installing it just run:
@@ -10,7 +8,7 @@ npm install tundrajs
 
 ## Features
 
-* Easy to learn and with a small codebase.
+* Easy to learn and lightweight.
 
 * Cache system for speeding up the loading of views.
 
@@ -18,9 +16,11 @@ npm install tundrajs
 
 * Standard library with useful functions.
 
-* Inheritance capabilities
+* Inheritance capabilities.
 
-* And more...
+* Reusable code blocks.
+
+* And **much** more...
 
 ## Example
 
